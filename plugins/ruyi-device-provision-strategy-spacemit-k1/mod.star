@@ -12,6 +12,44 @@ load(
     _msg="msg",
 )
 
+load(
+    "ruyi-plugin://internal-spacemit-fastboot",
+    _strategy="strategy",
+)
+
+
+def _first_table(paths, table):
+    if table in paths:
+        return paths[table]
+    prefix = table + "_"
+    for key in sorted(paths.keys()):
+        if key.startswith(prefix):
+            return paths[key]
+    return None
+
+
+def _layouts(paths):
+    layouts = []
+    mtd_table = _first_table(paths, "mtd")
+    if mtd_table != None:
+        mtd = [("mtd", mtd_table)]
+        if "bootinfo_mtd" in paths:
+            mtd.append(("bootinfo", paths["bootinfo_mtd"]))
+        mtd.extend([(part, paths[part]) for part in ["fsbl", "env", "opensbi"] if part in paths])
+        uboot_mtd = paths["uboot_mtd"] if "uboot_mtd" in paths else paths.get("uboot")
+        if uboot_mtd != None:
+            mtd.append(("uboot", uboot_mtd))
+        layouts.append(("mtd-size", mtd))
+    gpt_table = _first_table(paths, "gpt")
+    if gpt_table != None:
+        order = ["bootinfo", "fsbl", "env", "opensbi", "uboot"]
+        if "esp" in paths:
+            order.extend(["ESP", "bootfs_linux", "rootfs_linux"])
+        order.extend(["bootfs", "rootfs"])
+        gpt = [("gpt", gpt_table)] + [(part, paths[part.lower()]) for part in order]
+        layouts.append(("blk-size", gpt))
+    return layouts
+
 
 def _m(msgid):
     return _msg("plugins/ruyi-device-provision-strategy-spacemit-k1/" + msgid)
@@ -159,7 +197,7 @@ def _flash_spacemit_k1(img_paths, blkdev_paths):
 # Device Provisioning Strategy Plugin Interface
 #
 
-_spacemit_k1_v1 = {
+_spacemit_k1_legacy = {
     "priority": 10,
     "need_host_blkdevs_fn": _need_host_blkdevs_none,
     "need_cmd": ["sudo", "fastboot"],
@@ -168,5 +206,5 @@ _spacemit_k1_v1 = {
 }
 
 PROVIDED_DEVICE_PROVISION_STRATEGIES_V1 = {
-    "spacemit-k1-v1": _spacemit_k1_v1,
+    "spacemit-k1-v1": _strategy(_layouts, fallback=_spacemit_k1_legacy),
 }

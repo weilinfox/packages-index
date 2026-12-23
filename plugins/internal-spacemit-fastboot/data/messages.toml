@@ -1,0 +1,59 @@
+[capture-required]
+en_US = "This SpacemiT strategy requires a version of Ruyi that can capture fastboot output. Upgrade Ruyi to use it."
+zh_CN = "此 SpacemiT 策略需要读取 fastboot 输出，请升级 Ruyi 后再刷写。"
+
+[legacy-fallback]
+en_US = "This version of Ruyi cannot capture fastboot output; falling back to the legacy flashing flow. Upgrade Ruyi for full device support."
+zh_CN = "当前 Ruyi 版本无法读取 fastboot 输出，已回退到旧刷写流程；建议升级 Ruyi 以获得完整设备支持。"
+
+[stage]
+en_US = "staging {path}"
+zh_CN = "正在加载 {path}"
+
+[layout]
+en_US = "if the device selects {path}, write the following partitions"
+zh_CN = "设备选用 {path} 时，刷写以下分区"
+
+[no-layout]
+en_US = "the device selected none of the image's partition tables"
+zh_CN = "设备没有选中镜像提供的任何分区表"
+
+[boot]
+en_US = "when starting from Boot ROM, stage and execute {fsbl} followed by {uboot}"
+zh_CN = "从 Boot ROM 启动时，依次加载并执行 {fsbl} 和 {uboot}"
+
+[speed]
+en_US = "request USB SuperSpeed before staging the second bootloader"
+zh_CN = "在加载第二级引导程序前请求切换至 USB SuperSpeed"
+
+[probe-failed]
+en_US = "could not read the Boot ROM version from fastboot"
+zh_CN = "无法通过 fastboot 查询 Boot ROM 版本"
+
+[layout-probe-failed]
+en_US = "could not read {variable} from fastboot"
+zh_CN = "无法通过 fastboot 查询 {variable}"
+
+[layout-mismatch]
+en_US = "skipping {table}: no matching partition table for device {variable}={size}"
+zh_CN = "跳过 {table}：分区表与设备返回的 {variable}={size} 不匹配"
+
+[gzip-chunk]
+en_US = "gzip-{level} chunk for [green]{part}[/]: {bytes} bytes at offset {offset} of {size}"
+zh_CN = "分区 [green]{part}[/] 的 gzip-{level} 分块：{bytes} 字节，偏移 {offset}，共 {size} 字节"
+
+[gzip-limit]
+en_US = "cannot fit a gzip chunk of [yellow]{img_path}[/] into the device download limit for [green]{part}[/]"
+zh_CN = "[yellow]{img_path}[/] 的 gzip 分块无法放入设备下载上限（分区 [green]{part}[/]）"
+
+[gzip-unavailable]
+en_US = "could not read the device download limit or create a temporary directory; flashing uncompressed"
+zh_CN = "无法读取设备下载上限或创建临时目录，改为不压缩刷写"
+
+[gzip-superspeed]
+en_US = "USB 3.0 SuperSpeed detected; skipping gzip compression"
+zh_CN = "检测到 USB 3.0 SuperSpeed，跳过 gzip 压缩"
+
+[action-skip-failed]
+en_US = "optional fastboot step '{step}' failed; continuing"
+zh_CN = "可选 fastboot 步骤“{step}”失败，继续刷写"
